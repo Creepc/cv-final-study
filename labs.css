@@ -1,0 +1,152 @@
+/* Scoped to the interactive worksheets. */
+.cvl-root {
+  --cvl-ink:#172b40;
+  --cvl-sub:#4a6272;
+  --cvl-green:#006d65;
+  --cvl-purple:#6250cf;
+  --cvl-line:#d2dfe1;
+  --cvl-pale:#f3f8f7;
+  color:var(--cvl-ink);
+  font-family:inherit;
+  font-size:15px;
+  font-variant-numeric:tabular-nums;
+  line-height:1.65;
+  text-align:left;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  container-type:inline-size;
+  min-width:0;
+  max-width:100%;
+  isolation:isolate;
+}
+.cvl-root *, .cvl-root *::before, .cvl-root *::after {box-sizing:border-box}
+.cvl-root .cvl-sub {font-size:1.18em;font-weight:760;letter-spacing:-.028em;line-height:1.45;margin:0 0 .3em}
+.cvl-root .cvl-note {font-size:.95em;color:var(--cvl-sub);margin:.38em 0 .88em}
+.cvl-root .cvl-term {font-weight:750;color:var(--cvl-green)}
+.cvl-root .cvl-formula {font-size:1.01em;line-height:1.8;margin:.95em 0 .58em;padding:.7em 1em;border-left:3px solid var(--cvl-green);background:#eef7f4;border-radius:0 7px 7px 0}
+.cvl-root .cvl-formula .cvl-term {font-size:1.06em}
+.cvl-root .cvl-label {font-size:.9em;line-height:1.46;font-weight:680;text-align:center;color:var(--cvl-sub);margin-bottom:.65em}
+.cvl-root .cvl-row {display:flex;align-items:center;justify-content:space-evenly;gap:20px;flex-wrap:wrap;margin:1.25em 0}
+.cvl-root .cvl-part {min-width:0;max-width:100%;flex:0 1 auto}
+.cvl-root .cvl-grid {display:grid;grid-template-columns:repeat(var(--n), minmax(0,1fr));gap:3px;max-width:100%;margin:0 auto;width:calc(var(--n) * 46px + (var(--n) - 1) * 3px)}
+.cvl-root .cvl-btn, .cvl-root select {
+  font:inherit;
+  font-size:.92em;
+  line-height:1.3;
+  cursor:pointer;
+  color:var(--cvl-ink);
+  background:#fff;
+  box-shadow:none;
+  margin:0;
+  border:1px solid #bccfd1;
+  width:auto;
+  min-width:0;
+  max-width:100%;
+  min-height:36px;
+  height:auto;
+  font-weight:620;
+  border-radius:7px;
+  padding:7px 13px;
+  touch-action:manipulation;
+  letter-spacing:0;
+}
+.cvl-root .cvl-btn {display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.cvl-root .cvl-btn:disabled {opacity:.5;cursor:default}
+.cvl-root .cvl-btn[aria-pressed="true"] {background:var(--cvl-green);color:white;border-color:var(--cvl-green)}
+.cvl-root .cvl-slot, .cvl-root button.cvl-slot {
+  font:inherit;
+  display:flex;
+  flex-flow:column;
+  align-items:center;
+  justify-content:center;
+  border:1px solid var(--cvl-line);
+  border-radius:5px;
+  background:#fff;
+  min-width:0;
+  width:100%;
+  height:auto;
+  min-height:40px;
+  aspect-ratio:1/1;
+  padding:1px;
+  line-height:1.08;
+  color:var(--cvl-ink);
+  font-size:.94em;
+  font-weight:640;
+  word-break:normal;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  letter-spacing:-.025em;
+}
+.cvl-root .cvl-slot small {font-size:10px;font-weight:550;margin-bottom:4px;color:inherit}
+.cvl-root .cvl-grid .cvl-faint {background:#f3f5f6;color:#637688;border-color:#e2e8eb}
+.cvl-root .cvl-grid .cvl-res {background:#f2f0ff;color:#4c3da5;border-color:#d9d4fa}
+.cvl-root .cvl-grid .cvl-lilac {background:#e8e4ff;border-color:#c3bafa;color:#4934ab}
+.cvl-root .cvl-grid .cvl-win {background:#d8f1e7;border-color:#9bcebf;color:#075748}
+.cvl-root .cvl-grid .cvl-black {background:#151515;color:white;border-color:#151515}
+.cvl-root .cvl-grid .cvl-gray {background:rgb(100,100,100);color:white;border-color:rgb(100,100,100)}
+.cvl-root .cvl-grid .cvl-white {background:#fff;border-color:#aab6c2}
+.cvl-root .cvl-grid .cvl-picked, .cvl-root .cvl-chips .cvl-picked {background:var(--cvl-green);color:white;border-color:var(--cvl-green)}
+@media(hover:hover){
+ .cvl-root .cvl-btn:not(:disabled):hover {border-color:var(--cvl-green);box-shadow:0 0 0 1px var(--cvl-green)}
+}
+.cvl-root .cvl-btn:focus-visible, .cvl-root input:focus-visible, .cvl-root select:focus-visible {outline:3px solid var(--cvl-purple);outline-offset:2px;z-index:1}
+.cvl-root .cvl-tabs, .cvl-root .cvl-move {display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:.7em 0}
+.cvl-root .cvl-move {justify-content:center;gap:1em}
+.cvl-root .cvl-move span {font-size:.92em;color:var(--cvl-sub);font-weight:700}
+.cvl-root .cvl-slider {display:grid;grid-template-columns:minmax(60px,6em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-weight:620;font-size:.92em;margin:.38em 0}
+.cvl-root .cvl-slider b {text-align:right;color:var(--cvl-green)}
+.cvl-root .cvl-slider input[type="range"] {display:block;appearance:auto;min-width:0;width:100%;height:28px;accent-color:var(--cvl-green);margin:0;padding:0;cursor:pointer;background:transparent}
+.cvl-root .cvl-chips {display:flex;gap:4px;flex-wrap:nowrap;margin:.75em 0;max-width:100%;justify-content:center}
+.cvl-root .cvl-chips span {display:flex;flex-flow:column;align-items:center;justify-content:center;gap:3px;font-weight:660;font-size:.96em;flex:1 1 auto;border-radius:5px;background:#fff;border:1px solid var(--cvl-line);min-width:0;max-width:6.5em;padding:6px 1px;line-height:1.3;letter-spacing:-.02em}
+.cvl-root .cvl-chips small {font-weight:450;font-size:.78em}
+.cvl-root .cvl-colors {display:flex;gap:8px;margin:1.2em auto;max-width:530px}
+.cvl-root .cvl-colors>div {text-align:center;min-width:0;flex:1}
+.cvl-root .cvl-colors span {display:grid;place-items:center;min-height:56px;border:1px solid #c5d3d8;border-radius:6px;font-weight:700;font-size:1.05em}
+.cvl-root .cvl-colors small, .cvl-root .cvl-hist small {display:block;font-size:.83em;font-weight:600;color:var(--cvl-sub);margin-top:6px}
+.cvl-root .cvl-roi {width:min(100%,320px);aspect-ratio:4/3;margin:1em auto;border-right:1px solid #b7cccd;border-bottom:1px solid #b7cccd;background:linear-gradient(90deg,#bad3d6 1px,transparent 1px) 0 0/2.5% 100%,linear-gradient(0deg,transparent calc(100% - 1px),#bad3d6 0) 0 0/100% calc(100% / 30),#fafcfd;position:relative}
+.cvl-root .cvl-roi>div {position:absolute;box-shadow:inset 0 0 0 2px var(--cvl-green);background:rgb(4 153 126 / 21%)}
+.cvl-root .cvl-scroll {margin:.85em 0 .7em;overflow:auto}
+.cvl-root .cvl-scroll .cvl-table {display:table;width:100%;min-width:0;border:0;border-spacing:0;border-collapse:collapse;font-size:.94em;line-height:1.45;margin:0;font-variant-numeric:tabular-nums}
+.cvl-root .cvl-table th, .cvl-root .cvl-table td {padding:.55em .6em;color:var(--cvl-ink);text-align:center;border:0;border-bottom:1px solid var(--cvl-line);background:white;white-space:nowrap}
+.cvl-root .cvl-table th {color:var(--cvl-sub);background:#f0f5f5;font-weight:650}
+.cvl-root .cvl-fill {display:flex;gap:.8em;align-items:baseline;border-top:1px solid var(--cvl-line);padding:.65em 0}
+.cvl-root .cvl-fill>span {font-weight:750;color:var(--cvl-green)}
+.cvl-root .cvl-fill>div {min-width:0;max-width:100%}
+.cvl-root .cvl-fill .cvl-note {margin-bottom:0}
+.cvl-root .cvl-line {font-family:Consolas,monospace;line-height:2.7}
+.cvl-root .cvl-line select {font-family:inherit;color:var(--cvl-green);padding:3px;margin:0 2px;background:white;appearance:auto}
+.cvl-root .cvl-wrong {color:#a44909}
+.cvl-root .cvl-end {display:flex;justify-content:flex-end;margin-top:.65em}
+.cvl-root .cvl-end .cvl-btn {font-weight:550;color:var(--cvl-sub);font-size:.88em;text-decoration:underline;text-underline-offset:4px;min-height:32px;padding:5px 6px;background:none;border-color:transparent}
+.cvl-root .cvl-hist {height:146px;display:flex;justify-content:center;align-items:flex-end;gap:10px;padding-bottom:12px}
+.cvl-root .cvl-hist>div {display:flex;align-items:center;flex-flow:column;font-size:.88em}
+.cvl-root .cvl-hist>div span {display:block;width:29px;min-height:4px;border-radius:4px 4px 1px 1px;background:var(--cvl-green)}
+.cvl-root .cvl-hist>div b {color:var(--cvl-green);margin-bottom:4px}
+.cvl-root .cvl-hist .cvl-hilight span {background:var(--cvl-purple)}
+.cvl-root .cvl-hist .cvl-hilight b {color:var(--cvl-purple)}
+.cvl-root .cvl-plot {display:block;width:min(100%,360px);height:auto}
+.cvl-root .cvl-plot g text {stroke:white;stroke-width:3px;stroke-linejoin:round;paint-order:stroke fill}
+@container (max-width:560px) {
+  .cvl-root .cvl-row {gap:12px;justify-content:space-evenly}
+  .cvl-root .cvl-grid {width:min(100%,calc(var(--n) * 40px + (var(--n) - 1) * 3px))}
+  .cvl-root .cvl-grid .cvl-slot {min-height:36px;font-size:13px}
+  .cvl-root .cvl-tabs .cvl-btn {font-size:13px;padding:6px 9px}
+  .cvl-root .cvl-colors small {font-size:12px}
+  .cvl-root .cvl-hist {height:114px;gap:5px;padding:0}
+  .cvl-root .cvl-chips {gap:2px}
+  .cvl-root .cvl-chips span {font-size:clamp(10px,3.9cqi,14px)}
+  .cvl-root .cvl-scroll .cvl-table {font-size:13px}
+  .cvl-root .cvl-table th, .cvl-root .cvl-table td {padding:.55em .32em}
+}
+@container (max-width:290px) {
+  .cvl-root .cvl-grid {width:min(100%,calc(var(--n) * 37px + (var(--n) - 1) * 3px))}
+  .cvl-root .cvl-grid .cvl-slot {font-size:12.5px}
+  .cvl-root .cvl-slider {grid-template-columns:5.2em minmax(0,1fr) 2.9em;gap:6px}
+  .cvl-root .cvl-scroll .cvl-table {font-size:12.5px}
+  .cvl-root .cvl-table th, .cvl-root .cvl-table td {padding:.5em .28em}
+}
+@media print {
+  .cvl-root .cvl-end {display:none}
+  .cvl-root .cvl-grid, .cvl-root .cvl-formula {break-inside:avoid}
+}
+

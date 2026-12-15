@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#fbfaf7">
+<meta name="description" content="픽셀부터 군집화까지, 문제를 풀면서 익히는 컴퓨터비전 18강">
+<title>컴퓨터비전 · 문제로 배우는 기말 수업</title>
+<script>if(location.protocol==='file:')document.documentElement.classList.add('local');else document.write('<link rel="preload" href="font/pretendard.woff2" as="font" type="font/woff2" crossorigin>')</script>
+<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="labs.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='2' y='2' width='16' height='16' rx='5' fill='%23036c60'/%3E%3Crect x='21' y='2' width='16' height='16' rx='5' fill='%23036c60'/%3E%3Crect x='2' y='21' width='16' height='16' rx='5' fill='%23036c60'/%3E%3Ccircle cx='29' cy='29' r='8' fill='%23f28b48'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top"><button id="menu" aria-label="목차 열기"></button><a class="brand" href="#01"><span class="symbol"><b></b><b></b><b></b><b></b></span>컴퓨터비전<span class="sub">기말 수업</span></a>
+<div class="topright"><button id="search" aria-label="강의 검색"></button><button id="paper" aria-label="내 문제지 보기"></button><button id="bookmark" aria-label="이 수업 복습 표시"></button></div></header>
+<div id="dim"></div>
+<aside id="sidebar">
+<div class="overall"><div><strong>학습 진도</strong><span id="pcnt"></span></div><div class="track"><i></i></div></div>
+<div id="navmode"><button data-mode="all" class="on">전체 강의</button><button data-mode="saved">복습 목록</button></div>
+<nav></nav>
+</aside>
+<main><div class="page">
+<section id="heading"></section>
+<section class="screen">
+<div class="stage"><video id="vid" playsinline controls preload="none" aria-label="한국어 해설 영상"></video><button id="poster" aria-label="영상 강의 재생"></button></div>
+<div class="parts"><div class="partshead"><strong>강의 순서</strong><span id="clock"></span></div><div id="cue"></div><div class="undervid"><button id="scriptbtn"></button><button id="speed" aria-label="재생 속도">1.0×</button></div></div>
+</section>
+<div id="tabs" role="navigation" aria-label="공부 순서"></div>
+<section id="content"></section>
+<div id="foot"></div>
+<footer>문제지 기반 자율 학습 자료 · 한국어 합성 음성 사용<br>풀이와 연습문제는 학습용으로 작성했어요. 수업 자료의 정의와 경계 조건을 함께 확인하세요.</footer>
+</div></main>
+<dialog id="modal"><div class="dialoghead"><strong></strong><button aria-label="닫기" id="close"></button></div><div id="dialogbody"></div></dialog>
+<noscript>이 수업은 브라우저에서 자바스크립트를 켜면 이용할 수 있어요.</noscript>
+<script src="course.js"></script><script src="labs.js"></script>
+<script>if(location.protocol==='file:')document.write('<script src="local-scans.js"><\/script>')</script>
+<script src="app.js"></script>
+</body></html>

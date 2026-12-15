@@ -1,0 +1,7 @@
+local-scans.js
+*.jpg
+*.pptx
+*.pdf
+*.csv
+*.png
+*.log

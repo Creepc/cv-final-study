@@ -90,3 +90,7 @@ h1{font-size:27px}.rgbgroup{gap:10px;grid-template-columns:1fr}.grp{display:grid
 .answerfields label[data-mark="ok"] input{background:#ecf8ee;border-color:#57ac95}
 .answerfields label[data-mark="try"] input{background:#fff4ea;border-color:#e19366}
 @media(max-width:800px){.written{padding:16px}.answerfields label{display:block}.answerfields input{margin-top:4px}}
+
+#newboard{background:#117568;color:#fff;font-size:14px;padding:6px 13px;white-space:nowrap;border-radius:8px;display:inline-flex;align-items:center;gap:7px;font-weight:690;margin-right:9px}#newboard:hover{background:#08554c}
+@media(max-width:650px){.taggroup i,.taggroup .unit{display:none}#newboard{font-size:13px;gap:5px;padding:6px 9px;margin-right:3px}}
+@media(max-width:380px){#newboard svg{display:none}#newboard{font-size:12px}.taggroup{gap:4px}.tagrow{gap:3px}}

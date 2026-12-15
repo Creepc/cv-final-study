@@ -61,7 +61,7 @@ function renderLesson(){
  document.body.classList.remove('open');
  if(modal.open)modal.close();
  renderNav();
- $('#heading').innerHTML=`<div class="tagrow"><div class="taggroup"><span class="tag">${pad(c.num)}강</span><span>문제지 ${c.id==='05'?'05·06':c.id}</span><i></i><span class="unit">${c.tag}</span></div><div class="arrows"><button id="prev" aria-label="이전 수업" ${idx?'':'disabled'}>${icon('left',16)}</button><button id="next" aria-label="다음 수업" ${idx===17?'disabled':''}>${icon('right',16)}</button></div></div><h1>${c.subject}</h1><p class="intro">${c.hook}</p>`;
+ $('#heading').innerHTML=`<div class="tagrow"><div class="taggroup"><span class="tag">${pad(c.num)}강</span><span>문제지 ${c.id==='05'?'05·06':c.id}</span><i></i><span class="unit">${c.tag}</span></div><div class="arrows"><a id="newboard" href="board.html#${pad(c.num)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"><path d="m5 15 12-12 4 4-12 12-6 2zM14 6l4 4M12 21h10"/></svg>원본 판서 강의</a><button id="prev" aria-label="이전 수업" ${idx?'':'disabled'}>${icon('left',16)}</button><button id="next" aria-label="다음 수업" ${idx===17?'disabled':''}>${icon('right',16)}</button></div></div><h1>${c.subject}</h1><p class="intro">${c.hook}</p>`;
  $('#prev').onclick=()=>jump(idx-1);$('#next').onclick=()=>jump(idx+1);
  vid.pause();vid.src='media/'+c.id+'.mp4';vid.load();vid.playbackRate=rate;
  const p=$('#poster');p.hidden=false;

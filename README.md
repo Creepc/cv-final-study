@@ -12,6 +12,16 @@
 | [14~15](https://creepc.github.io/cv-final-study/#14) | Prewitt 마스크와 방향 | 12, 15 |
 | [16~18](https://creepc.github.io/cv-final-study/#16) | LBP, 오츄, K-means | 19, 17, 18 |
 
+## 원본 판서 강의
+
+[판서 1강](https://creepc.github.io/cv-final-study/board.html#01) · [판서 2강](https://creepc.github.io/cv-final-study/board.html#02)
+
+18강에 걸쳐 233개 장면으로 문제를 풉니다. 각 장면에서 문항을 확대하고 풀이 순서에 맞춰 필기합니다. 아래 대본이나 문항을 누르면 원하는 부분부터 들을 수 있습니다.
+
+- GitHub Pages에서는 ‘원본 연결’에서 정리된 JPG들을 선택하면 사진 위에 필기가 나옵니다. 선택 전에는 숫자와 조건을 요약한 화면을 제공합니다.
+- PC에서 원본을 포함해 제작한 MP4는 별도 보관합니다. 원본 파일이나 스캔이 들어간 MP4는 공개 저장소에 없습니다.
+- 판서 글꼴은 [나눔손글씨 펜](https://github.com/google/fonts/tree/main/ofl/nanumpenscript)이며 [라이선스](font/NanumPenScript-OFL.txt)를 포함합니다.
+
 ## 이용 안내
 
 - 학습 진도, 책갈피, 입력한 숫자와 선택한 답은 각 브라우저에 따로 저장됩니다.

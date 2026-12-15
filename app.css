@@ -17,7 +17,7 @@ aside{position:fixed;top:var(--bar);left:0;width:var(--nav);bottom:0;overflow:au
 #navmode{display:flex;gap:4px;padding:3px;border-radius:10px;background:#e9eeec}#navmode button{flex:1;font-size:13px;font-weight:630;line-height:2.35;border-radius:7px;color:#617179}#navmode button.on{color:#143345;background:white;box-shadow:0 1px 4px #142d3f14}
 nav h3{font-size:12px;color:#798886;letter-spacing:.05em;margin:25px 10px 7px;font-weight:700}
 nav a{display:flex;font-size:14px;color:#405364;gap:10px;padding:11px 10px;border-radius:9px;line-height:1.45;align-items:center;font-weight:535;letter-spacing:-.2px}nav a:hover{background:#eef3f0}
-nav a em{font-family:var(--mono);font-size:13px;font-style:normal;color:#778993;letter-spacing:0;font-weight:500}nav a.active{background:#daeee8;color:#00695e;font-weight:740}nav a.active em{color:inherit;font-weight:bold}nav a svg{margin-left:auto;width:15px;color:#00877a}
+nav a em{flex:none;white-space:nowrap;font-family:var(--mono);font-size:13px;font-style:normal;color:#778993;letter-spacing:0;font-weight:500}nav a.active{background:#daeee8;color:#00695e;font-weight:740}nav a.active em{color:inherit;font-weight:bold}nav a svg{flex:none;margin-left:auto;width:15px;color:#00877a}
 nav p{font-size:14px;margin:22px 10px;color:#667883}
 main{margin-left:var(--nav)}.page{max-width:1190px;margin:auto;padding:36px clamp(26px,4vw,64px) 24px}
 .taggroup{gap:10px;flex-wrap:wrap;color:#647681;font-size:14px;font-weight:540}
@@ -63,7 +63,7 @@ video,#poster{position:absolute;inset:0;width:100%;height:100%;display:block}
 .cells button.pick{box-shadow:0 0 0 2px var(--ch);background:var(--ch);color:#fff}
 .result{padding:18px 21px;background:#f7f8fa;border-radius:12px}.result>strong{font-weight:700;font-size:19px;color:var(--ink)}.result p{font-size:16px}.result .codeline{display:block;margin:8px 0;overflow-wrap:anywhere}.dots{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.dots button{color:var(--ch);background:var(--cell);padding:7px 14px;border:2px solid transparent;border-radius:9px}.dots button.on{border-color:var(--ch)}
 .answerblock{margin:13px 0 25px}.answerblock>h3{border-bottom:1px solid var(--line);padding-bottom:12px}
-#solve details,.quizrow{border:1px solid var(--line);padding:15px 19px;margin:13px 0;border-radius:12px}
+html{scroll-padding-bottom:10px}.written{scroll-margin-top:140px}#solve details,.quizrow{border:1px solid var(--line);padding:15px 19px;margin:13px 0;border-radius:12px}
 #solve summary{cursor:pointer;color:#126757;font-weight:670;line-height:1.62}
 .quizrow>strong{display:block;font-size:17px;margin-bottom:13px;color:var(--ink)}.options{display:flex;gap:7px;flex-wrap:wrap}
 .options button{border-radius:8px;border:1px solid #d5dfe5;color:#30485d;background:white;padding:8px 14px;font-size:15px;line-height:1.4;white-space:normal}.options button.right{border-color:#008575;color:#00665b;background:#e7f6ef}.options button.wrong{background:#fff0e9;color:#a44214;border-color:#e88550}.reason{font-size:15px;line-height:1.65;margin:10px 0 0}.reason b{color:#007368}

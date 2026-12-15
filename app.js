@@ -38,7 +38,7 @@ function renderNav(){
 }
 function jump(i){
  if(i<0||i>=list.length)return;
- if(i===idx){window.scrollTo(0,0);return}
+ if(i===idx&&tab===0){window.scrollTo(0,0);return}
  location.hash=pad(i+1)
 }
 function foot(){
@@ -55,7 +55,7 @@ function posterArt(){
  return '<span class="postergrid">'+posterGrids[idx].split(' ').map((v,i)=>`<b class="${i===4?'mid':''}">${v}</b>`).join('')+'</span>'
 }
 function renderLesson(){
- const val=Number(location.hash.slice(1));idx=Number.isInteger(val)&&val>0&&val<=18?val-1:0;
+ const [number,section]=location.hash.slice(1).split("/"),val=Number(number);idx=Number.isInteger(val)&&val>0&&val<=18?val-1:0;
  c=list[idx];tab=0;selectedCue=-1;
  document.title=pad(c.num)+'강 · '+c.subject+' | 컴퓨터비전';
  document.body.classList.remove('open');
@@ -71,7 +71,9 @@ function renderLesson(){
  $('#cue').innerHTML='<div>'+jumps.map(([i,t])=>`<button data-at="${c.chapters[i].time}"><em>${time(c.chapters[i].time)}</em>${t}</button>`).join('')+'</div>';$('#cue').scrollTo(0,0);
  $('#poster').onclick=()=>playAt(0);
  all('#cue button').forEach(b=>b.onclick=()=>playAt(Number(b.dataset.at)));
- updateCue(0);showTab(0,false);foot();window.scrollTo(0,0);
+ const initial=section==='sheet'&&idx===0?2:Math.max(0,routeTabs.indexOf(section));
+ updateCue(0);showTab(initial,false);foot();window.scrollTo(0,0);
+ if(initial)requestAnimationFrame(()=>{if(tab===initial)(section==='sheet'&&idx===0?$('.written'):$('#content')).scrollIntoView({block:'start'})});
  const active=$('nav .active');
  if(active){let box=active.getBoundingClientRect();if(box.bottom>innerHeight||box.top<80)active.scrollIntoView({block:'nearest'})}
 }
@@ -158,6 +160,7 @@ function practiceSheet(){
  $('#clear').onclick=()=>{inputs.forEach(f=>{f.input.value='';f.input.oninput()});inputs[0].input.focus()}
 }
 
+const routeTabs=['','lab','solve','quiz'];
 const tabTitles=['개념 노트','직접 해 보기','문제 풀이','확인 문제'];
 function showTab(n,scroll=true){
  tab=n;
@@ -175,7 +178,10 @@ function showTab(n,scroll=true){
  }else{renderQuiz(box)}
  box.insertAdjacentHTML('beforeend',`<p class="source"><b>관련 슬라이드</b>　${c.ref}번${idx===0?'　·　교재 166쪽 예제 5.2.1':''}</p>${n<3?'<div class="ctas"><button id="advance" class="btn prime">'+tabTitles[n+1]+icon('arrow',17)+'</button></div>':''}`);
  if(n<3)$('#advance').onclick=()=>showTab(n+1);
- if(scroll)box.scrollIntoView({block:'start'})
+ if(scroll){
+  try{history.replaceState(null,'','#'+pad(idx+1)+(n?'/'+routeTabs[n]:''))}catch{}
+  box.scrollIntoView({block:'start'})
+ }
 }
 function renderQuiz(box){
  const ans=state.answers[c.id]||(state.answers[c.id]={});

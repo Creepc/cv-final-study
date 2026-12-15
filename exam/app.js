@@ -1,0 +1,336 @@
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const qs = window.PAPER, N = qs.length, storageKey = 'cv-final-paper.1';
+  const pad = v => String(v).padStart(2, '0');
+  const icon = name => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
+  const safe = s => String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+  const blank = () => ({index:0,seconds:0,done:false,records:qs.map(()=>({value:'',cells:[],choice:'',paper:false,flag:false,mark:''}))});
+  const preferred=()=>matchMedia('(max-width: 640px)').matches?'type':'scan';
+  let s=blank(), writable=true, mode=preferred(), scale=1, pending=false, stale=false;
+  try {
+    const previous=JSON.parse(localStorage.getItem(storageKey));
+    if(previous?.records?.length===N && qs[previous.index]) s=previous;
+  } catch { writable=false }
+  const current=()=>s.records[s.index], question=()=>qs[s.index];
+  // An old tab must never overwrite a newer attempt when it goes into the background.
+  window.addEventListener('storage',e=>{
+    if(e.key!==storageKey||!e.newValue||stale)return;
+    const newer=JSON.parse(e.newValue);
+    if(JSON.stringify(newer.records)===JSON.stringify(s.records)&&newer.done===s.done){
+      s.seconds=Math.max(s.seconds,newer.seconds);
+      return;
+    }
+    stale=true;
+    $('warning').hidden=false;
+    $('warning').innerHTML='다른 탭에서 답안이 변경됐어요. 이 화면은 저장되지 않아요. <button>최신 답안 열기</button>';
+    $('warning').querySelector('button').onclick=()=>location.reload();
+    $('save').textContent='저장 중지';
+  });
+  const isFilled=v=>Boolean(v?.trim());
+  function answered(r,i){
+    const q=qs[i];
+    if(r.paper)return true;
+    if(q.options)return !!r.choice && (q.id!=='12-1'||isFilled(r.value));
+    if(q.blanks||q.matrix){
+      const n=q.blanks||q.matrix**2;
+      return Array.from({length:n},(_,j)=>r.cells[j]).every(isFilled) &&
+        (!['03-1','17-1'].includes(q.id)||isFilled(r.value));
+    }
+    return isFilled(r.value);
+  }
+  const partial=r=>r.choice||isFilled(r.value)||r.cells.some(isFilled);
+  function save(){
+    if(stale){$('save').textContent='저장 중지';return}
+    try { localStorage.setItem(storageKey,JSON.stringify(s)); writable=true } catch { writable=false }
+    $('warning').hidden=writable;
+    if(!writable)$('warning').textContent='이 브라우저에 답안을 저장할 수 없어요. 창을 닫기 전에 따로 기록해 주세요.';
+    $('save').innerHTML=s.done?'제출 완료':writable?icon('check')+'이 브라우저에 자동 저장':'저장 안 됨';
+  }
+  function timer(){
+    const sec=s.seconds;
+    $('time').textContent=(sec>=3600?pad(Math.floor(sec/3600))+':':'')+pad(Math.floor(sec/60)%60)+':'+pad(sec%60);
+  }
+  setInterval(()=>{
+    if(!document.hidden&&!s.done){
+      s.seconds++; timer();
+      if(s.seconds%15===0)save();
+    }
+  },1000);
+  window.addEventListener('pagehide',save);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+  const photo=([file,w,h],label='원본 문항')=>`<img src="exam/${file}.webp" width="${w}" height="${h}" alt="${label}" data-file="${file}">`;
+  function scans(q,full=false){
+    const [first,...rest]=q.pics;
+    let main=photo(first,'문제지 원문 · '+q.text.split('\n')[0]);
+    if(q.lesson==='01')return main+'<div class="channels">'+rest.map(([name,w,h])=>photo([name,w,h],name+' 채널 표')).join('')+'</div>';
+    for(const pic of rest){
+      const k=pic[0];
+      if(k==='03-mask')main+=photo(pic,'원문 1번과 공통인 마스크');
+      else if(k==='17-data')main+=photo(pic,'4×4 입력 영상');
+      else if(k.endsWith('ref')){
+        main+=`<details ${full?'open':''}><summary>${k==='17-ref'?'문제지에 주어진 공식':'문제지에 주어진 회선 그림'}</summary>${photo(pic,'원문 참고 자료')}</details>`;
+      } else if(k.endsWith('output')||k==='04-grid'){
+        main+=`<details ${full?'open':''}><summary>원본 결과 표</summary>${photo(pic,'비어 있는 결과 영상 표')}</details>`;
+      } else main+=photo(pic,k==='06-src'?'다음 장에 이어지는 코드와 실행 결과':'원본 예시 영상');
+    }
+    return main;
+  }
+  function largeText(q){
+    const groups=q.text.split('\n\n');
+    const p=t=>`<p class="prompt">${safe(t)}</p>`;
+    const plain=t=>`<pre class="transcript">${safe(t)}</pre>`;
+    const first=p(groups[0]);
+    if(q.lesson==='01')return first+'<div class="channels">'+q.pics.slice(1).map((item,i)=>photo(item,groups[i+1])).join('')+'</div>';
+    if(q.blanks||q.id==='05-3'||q.id==='11-5'){
+      let code=groups.slice(1).join('\n\n'),fig='';
+      if(q.id==='08-4'){
+        code=code.split('\n\nimage1  ')[0];
+        fig=photo(q.pics[1],'합성 전후의 원본 영상');
+      }
+      if(q.id==='05-3'){
+        code=code.split('\n\n[실행')[0];
+        fig='<div class="execution">'+photo(q.pics[1],'실행 화면')+'</div>';
+      }
+      return first+'<small class="hint">코드 안에서 좌우로 밀면 긴 줄을 볼 수 있어요.</small><pre class="code" tabindex="0">'+safe(code).replaceAll('____','<u>____</u>')+'</pre>'+fig;
+    }
+    if(q.id==='17-1')return p(groups.at(-2))+photo(q.pics[1],'입력 영상')+'<details open><summary>문제지에 주어진 공식</summary>'+photo(q.pics[2],groups.slice(0,-2).join('\n\n'))+'</details>';
+    if(q.id==='19-1')return first+'<div class="lbp">'+photo(q.pics[0],groups[1])+'</div>';
+    if(q.id==='18-1')return first+plain(groups.slice(1).join('\n\n'))+'<div class="points">'+photo(q.pics[0],'좌표와 초기 중심')+'</div>';
+    if(q.lesson==='13')return first+scans(q)+p(groups[1])+plain(groups.slice(2).join('\n\n'));
+    if(q.lesson==='14')return first+scans(q)+plain(groups.slice(1).join('\n\n'));
+    if(q.options)return first+groups.slice(1).map(p).join('');
+    const table=groups.slice(1).filter(g=>!g.includes('□')).map(t=>{
+      const rows=t.split('\n'),title=/^-?\d/.test(rows[0])?'':rows.shift();
+      const body=rows.filter(row=>row!=='<image>').map(row=>'<tr>'+row.trim().split(/\s+/).map(v=>'<td>'+safe(v)+'</td>').join('')+'</tr>').join('');
+      return `<table>${title?'<caption>'+safe(title)+'</caption>':''}<tbody>${body}</tbody></table>`;
+    }).join('');
+    return first+table+(q.id==='03-1'?'<details><summary>문제지에 주어진 회선 그림</summary>'+photo(q.pics[1],'회선 그림')+'</details>':'');
+  }
+  function renderPaper(){
+    const q=question(), showText=mode==='type';
+    $('scan').setAttribute('aria-pressed',!showText);
+    $('type').setAttribute('aria-pressed',showText);
+    $('paper').innerHTML=showText?largeText(q):scans(q);
+  }
+  function renderInputs(){
+    const r=current(),q=question(),lock=s.done?'readonly':'';
+    let body='';
+    if(q.options){
+      body=`<div class="choices" role="group" aria-label="보기 선택">${q.options.map(v=>`<button data-choice="${v}" aria-pressed="${r.choice===v}" ${s.done?'disabled':''}>${v}</button>`).join('')}</div>`;
+    }
+    if(q.blanks){
+      body+=`<div class="blanks">${Array.from({length:q.blanks},(_,i)=>`<label><span>빈칸 ${i+1}</span><input autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="none" data-cell="${i}" ${lock} value="${safe(r.cells[i])}"></label>`).join('')}</div>`;
+    }
+    if(q.matrix){
+      const m=q.matrix;
+      body+=`<div class="gridhead"><span>${m} × ${m} ${m===4?'이진 영상':'결과 영상'}</span>${s.done?'':'<button id="zero">빈칸에 0 채우기</button>'}</div><div class="matrix" style="--m:${m}">${Array.from({length:m*m},(_,i)=>`<input autocomplete="off" spellcheck="false" aria-label="${Math.floor(i/m)+1}행 ${i%m+1}열" data-cell="${i}" ${lock} value="${safe(r.cells[i])}">`).join('')}</div>`;
+    }
+    if(!q.blanks&&(!q.options||q.id==='12-1')){
+      const hint=({'03-1':'결과 영상이 어떻게 보이는지 적어 주세요.','17-1':'임계값과 풀이 과정을 적어 주세요.','12-1':'검출되는 에지 방향을 적어 주세요.'})[q.id] ||
+        (q.matrix?'풀이 과정이나 경계 조건 (선택)':'이곳에 답을 작성하세요.');
+      body+=`<textarea id="answer" rows="${q.matrix||q.options?2:4}" autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off" aria-label="${hint}" placeholder="${s.done?'작성한 답안 없음':hint}" ${lock}>${safe(r.value)}</textarea>`;
+    }
+    $('fields').innerHTML=body+(!s.done?`<label class="check"><input type="checkbox" id="paperdone" ${r.paper?'checked':''}>종이에 풀었어요</label>`:r.paper?'<p>종이에 작성한 답안</p>':'');
+    if($('answer'))$('answer').value=r.value;
+  }
+  function updatePanel(){
+    const written=s.records.filter(answered).length;
+    const marked=s.records.filter(r=>r.mark).length;
+    const score=s.records.filter(r=>r.mark==='ok').length;
+    const progress=s.done?marked:written;
+    $('paneltitle').textContent=s.done?'채점 현황':'답안 현황';
+    $('count').innerHTML=`<b>${progress}</b> / ${N}`;
+    $('smallcount').textContent=progress+'/'+N;
+    $('panel').querySelector('.progress i').style.width=(progress/N*100)+'%';
+    $('results').hidden=!s.done;
+    $('results').textContent=`정답 ${score}개　오답 ${marked-score}개　미채점 ${N-marked}개`;
+    $('numbers').innerHTML=s.records.map((r,i)=>{
+      const status=s.done?r.mark||'empty':answered(r,i)?'filled':partial(r)?'part':'empty';
+      const label=({empty:s.done?'미채점':'미작성',ok:'정답',bad:'오답',part:'작성 중',filled:'작성 완료'})[status];
+      return `<button data-number="${i}" class="${status}${r.flag?' flagged':''}" ${i===s.index?'aria-current="step"':''} aria-label="${i+1}번 ${label}${r.flag?', 검토 표시':''}">${i+1}</button>`;
+    }).join('');
+    $('legend').innerHTML=(s.done?'<span class="ok">정답</span><span class="bad">오답</span>':'<span class="filled">작성 완료</span><span class="part">작성 중</span>')+'<span class="flagged">검토 표시</span>';
+    $('finish').textContent=s.done?(marked<N?'미채점 문항 보기':score<N?'오답 확인':'채점 결과 보기'):'답안 제출';
+    $('extra').innerHTML=s.done?'<button id="reset">처음부터 다시 풀기</button>':'';
+    $('help').textContent=s.done?'객관식 5문항은 선택한 보기를 자동 채점해요. 나머지는 예시 답안과 비교해 직접 채점하세요.':'제출하면 예시 답안과 문항별 판서 강의를 볼 수 있어요.';
+    $('next').innerHTML=s.index<N-1?'다음<span> 문제</span>'+icon('right'):s.done?'결과 보기':'답안 제출';
+    $('prev').disabled=s.index===0;
+    $('flag').setAttribute('aria-pressed',current().flag);
+    $('flag').querySelector('span').textContent=current().flag?'검토 중':'검토 표시';
+  }
+  function feedback(){
+    $('feedback').hidden=!s.done;
+    if(!s.done){$('feedback').replaceChildren();return}
+    const q=question(),r=current(),k=window.SOLUTIONS[q.id];
+    const auto=k.correct&&r.choice&&!r.paper;
+    $('feedback').innerHTML=`<div class="key"><h3>예시 답안</h3><pre>${safe(k.answer)}</pre>
+      <div class="reviewlinks"><a target="_blank" rel="noopener" href="board.html?v=2#${q.lesson}/${k.scene}">판서 풀이 보기 ↗</a>
+      <a target="_blank" rel="noopener" href="index.html#${q.lesson}/solve">단계별 해설 ↗</a></div></div>
+      <div class="grade"><b>${auto?'자동 채점':'직접 채점'}</b>${auto?`<strong class="${r.mark}">${r.mark==='ok'?'정답':'오답'}</strong>`:`<button data-mark="ok" aria-pressed="${r.mark==='ok'}">맞았어요</button><button data-mark="bad" aria-pressed="${r.mark==='bad'}">틀렸어요</button>`}</div>`;
+  }
+  function paint(){
+    const q=question(),[id,n]=q.id.split('-');
+    $('subtitle').textContent=s.done?'제출 완료 · 정답과 해설':'학습활동 문제지 19장 · 총 30문항';
+    $('qno').innerHTML=`<b>${pad(s.index+1)}</b> <small>/ ${N}</small>`;
+    $('qno').setAttribute('aria-label',(s.index+1)+'번 문항');
+    $('origin').textContent='문제지 '+(id==='05'?'05·06':id)+(id==='18'?'':' · 원문 '+n+'번');
+    renderPaper();renderInputs();updatePanel();feedback();timer();save();
+  }
+  function jump(i){
+    if(i<0||i>=N)return;
+    s.index=i;
+    if($('list').open)$('list').close();
+    paint(); window.scrollTo(0,0); $('qno').focus({preventScroll:true});
+  }
+  function changed(){updatePanel();save()}
+  $('fields').oninput=e=>{
+    const el=e.target,r=current();
+    if(s.done)return;
+    if(el.id==='answer')r.value=el.value;
+    if(el.hasAttribute('data-cell'))r.cells[+el.dataset.cell]=el.value;
+    if(el.id==='paperdone')r.paper=el.checked;
+    changed();
+  };
+  $('fields').onclick=e=>{
+    if(s.done)return;
+    const btn=e.target.closest('button');if(!btn)return;
+    const r=current();
+    if(btn.dataset.choice){
+      r.choice=r.choice===btn.dataset.choice?'':btn.dataset.choice;
+      document.querySelectorAll('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',r.choice===b.dataset.choice));
+    }
+    if(btn.id==='zero'){
+      document.querySelectorAll('.matrix input').forEach((el,i)=>{if(!el.value.trim())el.value=r.cells[i]='0'});
+    }
+    changed();
+  };
+  $('fields').onkeydown=e=>{
+    const el=e.target;
+    if(e.key==='Enter'&&!e.isComposing&&el.hasAttribute('data-cell')){
+      e.preventDefault();
+      (document.querySelector('[data-cell="'+(+el.dataset.cell+1)+'"]')||$('answer'))?.focus();
+    }
+  };
+  $('feedback').onclick=e=>{
+    const v=e.target.dataset.mark;
+    if(!s.done||!v)return;
+    const r=current();
+    r.mark=r.mark===v?'':v;
+    changed();feedback();
+  };
+  $('flag').onclick=()=>{current().flag=!current().flag;changed()};
+  $('scan').onclick=()=>{mode='scan';renderPaper()};
+  $('type').onclick=()=>{mode='type';renderPaper()};
+  $('numbers').onclick=e=>{const b=e.target.closest('[data-number]');if(b)jump(+b.dataset.number)};
+  $('prev').onclick=()=>jump(s.index-1);
+  $('next').onclick=()=>s.index!==N-1?jump(s.index+1):s.done?summary():submit();
+
+  // Bring the same navigator into the phone's dialog so its state never diverges.
+  $('openmap').onclick=()=>{$('list').append($('panel'));$('list').showModal()};
+  $('list').onclose=()=>$('dock').append($('panel'));
+  const wide=matchMedia('(min-width: 921px)');
+  wide.onchange=()=>{if(wide.matches&&$('list').open)$('list').close()};
+  for(const dialog of document.querySelectorAll('dialog')){
+    dialog.querySelector('.close')?.addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('click',e=>{
+      if(e.target!==dialog)return;
+      const r=dialog.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
+    });
+  }
+  function zoomBy(next){
+    const view=$('scroll'),large=$('large');
+    const ratio=(view.scrollLeft+view.clientWidth/2)/Math.max(1,view.scrollWidth);
+    const y=(view.scrollTop+view.clientHeight/2)/Math.max(1,view.scrollHeight);
+    scale=Math.max(100,Math.min(400,next));
+    large.style.width=scale+'%';$('scale').textContent=scale+'%';
+    $('minus').disabled=scale===100;$('plus').disabled=scale===400;
+    view.scrollLeft=ratio*view.scrollWidth-view.clientWidth/2;
+    view.scrollTop=y*view.scrollHeight-view.clientHeight/2;
+  }
+  function zoom(target){
+    $('zoomlabel').textContent=pad(s.index+1)+'번 원본';
+    $('large').innerHTML=scans(question(),true);
+    $('viewer').showModal(); zoomBy(innerWidth<600?200:100);
+    const img=target?$('large').querySelector('[data-file="'+target+'"]'):null;
+    $('scroll').scrollTo(0,img?img.offsetTop:0);
+  }
+  $('minus').onclick=()=>zoomBy(scale-25);
+  $('plus').onclick=()=>zoomBy(scale+25);
+  $('zoom').onclick=()=>zoom();
+  $('paper').onclick=e=>{if(e.target.matches('img'))zoom(e.target.dataset.file)};
+  function ask(title,body,label,run){
+    if($('list').open)$('list').close();
+    $('confirm').innerHTML=`<h2 id="asktitle">${title}</h2>${body}
+      <div class="actions"><button class="line" id="cancel">${run?'돌아가기':'닫기'}</button>${run?`<button class="primary" id="yes">${label}</button>`:''}</div>`;
+    $('cancel').onclick=()=>$('ask').close();
+    if(run)$('yes').onclick=()=>{$('ask').close();run()};
+    $('ask').showModal();
+  }
+  function links(test,label){
+    const btns=s.records.map((r,i)=>test(r,i)?`<button data-jump="${i}">${i+1}</button>`:'').join('');
+    return btns?`<div class="group">${label}<div>${btns}</div></div>`:'';
+  }
+  $('confirm').addEventListener('click',e=>{
+    if(e.target.hasAttribute('data-jump')){$('ask').close();jump(+e.target.dataset.jump)}
+  });
+  function submit(){
+    if(pending)return;
+    const count=s.records.filter(answered).length;
+    ask('답안을 제출할까요?',`<p>총 ${N}문항 중 ${count}문항을 작성했어요. 제출 후에는 답안을 수정할 수 없어요.</p>`+
+      links((r,i)=>!answered(r,i),'미작성 또는 작성 중')+links(r=>r.flag,'검토 표시')+
+      '<p>객관식 5문항은 선택한 답을 자동 채점해요. 나머지는 예시 답안과 직접 비교할 수 있어요.</p>','제출하기',async()=>{
+        pending=true;
+        try{
+          await loadKey();
+          for(const [i,r] of s.records.entries()){
+            const correct=window.SOLUTIONS[qs[i].id].correct;
+            if(correct&&r.choice&&!r.paper)r.mark=r.choice===correct?'ok':'bad';
+          }
+          s.done=true; jump(0);summary();
+        }catch{failKey()}
+        finally{pending=false}
+      });
+  }
+  function summary(){
+    const ok=s.records.filter(r=>r.mark==='ok').length;
+    const bad=s.records.filter(r=>r.mark==='bad').length;
+    const waiting=s.records.findIndex(r=>!r.mark), wrong=s.records.findIndex(r=>r.mark==='bad');
+    const target=waiting>=0?waiting:wrong;
+    ask(waiting>=0?'제출한 답안을 확인해 보세요':'채점 결과',
+      `<p>정답 ${ok}개 · 오답 ${bad}개 · 미채점 ${N-ok-bad}개</p>`+
+      (waiting>=0?'<p>문항별 예시 답안을 보고 맞았는지 표시하세요. 풀이가 궁금하면 해당 판서 장면을 열어 보세요.</p>':'')+
+      links(r=>r.mark==='bad','오답')+links(r=>!r.mark,'직접 채점할 문항'),
+      waiting>=0?'직접 채점하기':'오답 보기',target<0?null:()=>jump(target));
+  }
+  $('finish').onclick=()=>{
+    if(!s.done)return submit();
+    const next=s.records.findIndex(r=>!r.mark);
+    if(next>=0)return jump(next);
+    summary();
+  };
+  $('extra').onclick=e=>{
+    if(e.target.id==='reset')ask('처음부터 다시 풀까요?','<p>현재 답안과 표시, 채점 기록, 풀이 시간이 이 브라우저에서 삭제돼요.</p>','다시 풀기',()=>{
+      s=blank();mode=preferred();jump(0);
+    });
+  };
+  async function loadKey(){
+    if(window.SOLUTIONS)return;
+    await new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='exam/key.js';script.onload=()=>window.SOLUTIONS?resolve():reject();script.onerror=reject;
+      document.head.append(script);
+    });
+  }
+  function failKey(){
+    ask('해설을 불러오지 못했어요','<p>답안은 그대로예요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.</p>','다시 시도',()=>s.done?start():submit());
+  }
+  async function start(){
+    if(s.done){
+      try{await loadKey()}catch{failKey();return}
+    }
+    paint();
+  }
+  start();
+})();

@@ -1,5 +1,13 @@
 # 문제로 배우는 컴퓨터비전
 
+## 기말 모의고사
+
+[30문항 풀기](https://creepc.github.io/cv-final-study/exam.html) · [인쇄용 시험지 PDF](https://creepc.github.io/cv-final-study/exam/paper.pdf)
+
+학습활동 문제지 19장의 원문을 강의 순서로 모았습니다. 원래 번호와 시험의 일련번호를 함께 표시하며 반복 문제와 실습 지시문도 포함합니다. 스캔에서 인쇄된 문항과 참고 자료만 발췌했습니다.
+
+같은 브라우저에서 이어 풀 수 있습니다. 종이에 작성했다면 해당 문항의 ‘종이에 풀었어요’를 체크하세요. 휴대폰에서는 하단 문항표에서 제출할 수 있습니다. 제출 후 객관식 5문항은 선택한 보기를 자동 채점하고 나머지는 학습용 예시 답안과 판서 강의로 직접 채점합니다.
+
 [1강 영상과 개념 노트](https://creepc.github.io/cv-final-study/#01) · [채널을 직접 선택해 보기](https://creepc.github.io/cv-final-study/#01/lab) · [문제 풀이](https://creepc.github.io/cv-final-study/#01/solve) · [숫자 답안지](https://creepc.github.io/cv-final-study/#01/sheet) · [확인 문제](https://creepc.github.io/cv-final-study/#01/quiz)
 
 먼저 1강에서 표 세 장을 한 사진으로 합쳐 보세요. 그다음 숫자 계산, 필터, 에지, 특징 추출, 영상분할 순으로 이어집니다. 1강은 세 문항을 차례로 설명하는 기초 강의이고 2~18강은 핵심 복습 영상에 개념 노트와 단계별 풀이를 곁들였습니다.

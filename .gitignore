@@ -2,6 +2,7 @@ local-scans.js
 *.jpg
 *.pptx
 *.pdf
+!exam/paper.pdf
 *.csv
 *.png
 *.log

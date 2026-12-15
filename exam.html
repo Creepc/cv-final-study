@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<title>기말 모의고사 · 컴퓨터비전</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='2' y='2' width='16' height='16' rx='5' fill='%23036c60'/%3E%3Crect x='21' y='2' width='16' height='16' rx='5' fill='%23036c60'/%3E%3Crect x='2' y='21' width='16' height='16' rx='5' fill='%23036c60'/%3E%3Ccircle cx='29' cy='29' r='8' fill='%23f28b48'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="exam/style.css">
+<script defer src="exam/questions.js"></script>
+<script defer src="exam/app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+ <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4m0 0c5-4 9 4 15 0v11c-6 4-10-4-15 0Z"/></symbol>
+ <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6M7 10h6"/></symbol>
+ <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+ <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8"/><path d="M12 6V2m-3 0h6m3 5 2-2m-8 5v4l3 1"/></symbol>
+ <symbol id="i-map" viewBox="0 0 24 24"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+ <symbol id="i-edit" viewBox="0 0 24 24"><path d="M3 20l1-5L16 3l5 5-12 12H3Zm10-14 5 5M13 21h8"/></symbol>
+</svg>
+<header>
+ <div class="wrap row">
+  <a href="index.html" class="brand" aria-label="컴퓨터비전 강의실"><i><b></b><b></b><b></b><b></b></i>컴퓨터비전</a>
+  <nav><a href="index.html"><svg><use href="#i-back"/></svg>강의실</a><a class="pdf" href="exam/paper.pdf" target="_blank" rel="noopener"><svg><use href="#i-download"/></svg>시험지 PDF</a></nav>
+ </div>
+</header>
+<main class="wrap">
+ <div class="intro row">
+  <div class="name"><h1>기말 모의고사</h1><span id="subtitle">학습활동 문제지 19장 · 총 30문항</span></div>
+  <div class="clock"><svg><use href="#i-clock"/></svg><span id="clocklabel">풀이 시간</span><time id="time">00:00</time></div>
+ </div>
+ <p id="warning" role="alert" hidden></p>
+ <div class="layout">
+  <div class="left">
+   <article class="card">
+    <div class="qhead row">
+     <div class="identity"><h2 id="qno" tabindex="-1"></h2><span id="origin"></span></div>
+     <button id="flag" aria-pressed="false"><svg><use href="#i-flag"/></svg><span>검토 표시</span></button>
+    </div>
+    <div class="tools row">
+     <div class="seg"><button id="scan" aria-pressed="true">원본</button><button id="type" aria-pressed="false">큰 글씨</button></div>
+     <button id="zoom"><svg><use href="#i-zoom"/></svg>원본 확대</button>
+    </div>
+    <div id="paper"></div>
+    <section class="write">
+     <div class="row writehead"><h3><svg><use href="#i-edit"/></svg>내 답안</h3><span id="save"></span></div>
+     <div id="fields"></div>
+     <div id="feedback" hidden></div>
+    </section>
+   </article>
+   <nav class="pager" aria-label="문항 이동">
+    <button id="prev" class="line"><svg class="flip"><use href="#i-right"/></svg>이전<span> 문제</span></button>
+    <button id="openmap"><svg><use href="#i-map"/></svg>문항표 <b id="smallcount"></b></button>
+    <button id="next" class="primary"></button>
+   </nav>
+  </div>
+  <aside id="dock">
+   <section class="card" id="panel">
+    <div class="row"><h2 id="paneltitle">답안 현황</h2><span id="count"></span></div>
+    <div class="progress"><i></i></div>
+    <div id="results" hidden></div>
+    <nav id="numbers" aria-label="문항표"></nav>
+    <div id="legend"></div>
+    <button class="primary" id="finish">답안 제출</button>
+    <div id="extra"></div>
+    <p id="help">제출하면 예시 답안과 문항별 판서 강의를 볼 수 있어요.</p>
+   </section>
+  </aside>
+ </div>
+ <noscript>자바스크립트를 켜거나 <a href="exam/paper.pdf">인쇄용 시험지</a>를 열어 주세요.</noscript>
+</main>
+<dialog id="list" aria-label="전체 문항표"><button class="close" aria-label="닫기"><svg><use href="#i-close"/></svg></button></dialog>
+<dialog id="ask" aria-labelledby="asktitle"><div id="confirm"></div></dialog>
+<dialog id="viewer" aria-label="문제지 원본 확대">
+ <div class="row zoomhead"><b id="zoomlabel"></b><button id="minus" aria-label="축소">−</button><output id="scale"></output><button id="plus" aria-label="확대">+</button><button class="close" aria-label="닫기"><svg><use href="#i-close"/></svg></button></div>
+ <div id="scroll"><div id="large"></div></div>
+</dialog>
+</body>
+</html>

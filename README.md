@@ -2,9 +2,11 @@
 
 ## 기말 모의고사
 
-[30문항 풀기](https://creepc.github.io/cv-final-study/exam.html) · [인쇄용 시험지 PDF](https://creepc.github.io/cv-final-study/exam/paper.pdf)
+[30문항 풀기](https://creepc.github.io/cv-final-study/exam.html?v=guide) · [모의고사 정답·해설 확인하기](https://creepc.github.io/cv-final-study/exam.html?review=1#01) · [인쇄용 시험지 PDF](https://creepc.github.io/cv-final-study/exam/paper.pdf)
 
 학습활동 문제지 19장의 원문을 강의 순서로 모았습니다. 원래 번호와 시험의 일련번호를 함께 표시하며 반복 문제와 실습 지시문도 포함합니다. 스캔에서 인쇄된 문항과 참고 자료만 발췌했습니다.
+
+응시 전이나 풀이 중에도 상단의 ‘모의고사 정답·해설 확인하기’를 누르면 문항별 원문, 정답, 풀이 과정과 판서 강의를 볼 수 있습니다. 전체 정답표에서 원하는 해설로 이동할 수도 있습니다. 해설 화면은 응시 기록이나 풀이 시간을 변경하지 않습니다.
 
 같은 브라우저에서 이어 풀 수 있습니다. 종이에 작성했다면 해당 문항의 ‘종이에 풀었어요’를 체크하세요. 휴대폰에서는 하단 문항표에서 제출할 수 있습니다. 제출 후 객관식 5문항은 선택한 보기를 자동 채점하고 나머지는 학습용 예시 답안과 판서 강의로 직접 채점합니다.
 

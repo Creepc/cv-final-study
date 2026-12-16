@@ -10,6 +10,8 @@ svg{display:inline-block;flex:none;vertical-align:middle}
 .brand,.topright,.partshead,.undervid,#tabs,.tagrow,#foot,.dialoghead,.taggroup,.ctas{display:flex;align-items:center}
 .topright .exam-link{border-radius:9px;background:var(--green);color:white;font-size:14px;font-weight:680;line-height:1.3;padding:10px 14px;white-space:nowrap}
 .topright .exam-link:hover{background:#005e56}
+.guide-link{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;margin:0 0 15px;background:#e4f4ee;color:var(--green);font-size:14px;font-weight:670;border-radius:10px}
+.guide-link:hover{background:#d9ede7}
 @media(max-width:730px){.topright .exam-link{font-size:12px;padding:8px;margin-right:4px}}
 @media(max-width:385px){.topright .exam-link{padding:8px 5px;margin-right:0}.top .topright button{padding:6px 4px}.top .brand{font-size:16px}.top #menu{padding:3px;margin-right:4px}}
 .brand{font-weight:825;font-size:21px;gap:12px;letter-spacing:-.65px}.brand .sub{letter-spacing:-.2px;color:#6b7d88;font-size:15px;border-left:1px solid #d6dfdf;padding-left:14px;font-weight:550;line-height:1}

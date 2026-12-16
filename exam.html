@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#ffffff">
 <title>기말 모의고사 · 컴퓨터비전</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='2' y='2' width='16' height='16' rx='5' fill='%23036c60'/%3E%3Crect x='21' y='2' width='16' height='16' rx='5' fill='%23036c60'/%3E%3Crect x='2' y='21' width='16' height='16' rx='5' fill='%23036c60'/%3E%3Ccircle cx='29' cy='29' r='8' fill='%23f28b48'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="exam/style.css">
+<link rel="stylesheet" href="exam/style.css?v=guide">
 <script defer src="exam/questions.js"></script>
-<script defer src="exam/app.js"></script>
+<script defer src="exam/app.js?v=guide"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -23,6 +23,7 @@
  <symbol id="i-map" viewBox="0 0 24 24"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></symbol>
  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M3 20l1-5L16 3l5 5-12 12H3Zm10-14 5 5M13 21h8"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></symbol>
 </svg>
 <header>
  <div class="wrap row">
@@ -34,6 +35,10 @@
  <div class="intro row">
   <div class="name"><h1>기말 모의고사</h1><span id="subtitle">학습활동 문제지 19장 · 총 30문항</span></div>
   <div class="clock"><svg><use href="#i-clock"/></svg><span id="clocklabel">풀이 시간</span><time id="time">00:00</time></div>
+  <div class="guide-actions">
+   <button id="keyList"><svg><use href="#i-book"/></svg>전체 정답표</button>
+   <a id="switchView" href="exam.html?review=1"><svg><use href="#i-book"/></svg>모의고사 정답·해설 확인하기</a>
+  </div>
  </div>
  <p id="warning" role="alert" hidden></p>
  <div class="layout">
@@ -42,6 +47,7 @@
     <div class="qhead row">
      <div class="identity"><h2 id="qno" tabindex="-1"></h2><span id="origin"></span></div>
      <button id="flag" aria-pressed="false"><svg><use href="#i-flag"/></svg><span>검토 표시</span></button>
+     <button id="toAnswer" hidden>정답 보기 ↓</button>
     </div>
     <div class="tools row">
      <div class="seg"><button id="scan" aria-pressed="true">원본</button><button id="type" aria-pressed="false">큰 글씨</button></div>
@@ -51,7 +57,7 @@
     <section class="write">
      <div class="row writehead"><h3><svg><use href="#i-edit"/></svg>내 답안</h3><span id="save"></span></div>
      <div id="fields"></div>
-     <div id="feedback" hidden></div>
+     <div id="feedback" tabindex="-1" hidden></div>
     </section>
    </article>
    <nav class="pager" aria-label="문항 이동">
@@ -69,7 +75,7 @@
     <div id="legend"></div>
     <button class="primary" id="finish">답안 제출</button>
     <div id="extra"></div>
-    <p id="help">제출하면 예시 답안과 문항별 판서 강의를 볼 수 있어요.</p>
+    <p id="help"></p>
    </section>
   </aside>
  </div>
@@ -77,6 +83,10 @@
 </main>
 <dialog id="list" aria-label="전체 문항표"><button class="close" aria-label="닫기"><svg><use href="#i-close"/></svg></button></dialog>
 <dialog id="ask" aria-labelledby="asktitle"><div id="confirm"></div></dialog>
+<dialog id="quick" aria-labelledby="quickTitle">
+ <div class="row"><h2 id="quickTitle">모의고사 정답표</h2><button class="close" aria-label="닫기"><svg><use href="#i-close"/></svg></button></div>
+ <div id="quickRows"></div>
+</dialog>
 <dialog id="viewer" aria-label="문제지 원본 확대">
  <div class="row zoomhead"><b id="zoomlabel"></b><button id="minus" aria-label="축소">−</button><output id="scale"></output><button id="plus" aria-label="확대">+</button><button class="close" aria-label="닫기"><svg><use href="#i-close"/></svg></button></div>
  <div id="scroll"><div id="large"></div></div>

@@ -2,6 +2,11 @@
 (() => {
   const $ = id => document.getElementById(id);
   const qs = window.PAPER, N = qs.length, storageKey = 'cv-final-paper.1';
+  const review = new URLSearchParams(location.search).has('review');
+  const readNumber=()=> {
+    const num=Number(location.hash.slice(1));
+    return Number.isInteger(num)&&num>=1&&num<=N?num-1:0;
+  };
   const pad = v => String(v).padStart(2, '0');
   const icon = name => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
   const safe = s => String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -10,12 +15,24 @@
   let s=blank(), writable=true, mode=preferred(), scale=1, pending=false, stale=false;
   try {
     const previous=JSON.parse(localStorage.getItem(storageKey));
-    if(previous?.records?.length===N && qs[previous.index]) s=previous;
+    if(!review&&previous?.records?.length===N && qs[previous.index]) s=previous;
   } catch { writable=false }
+  if(review){
+    s.index=readNumber();
+    document.body.classList.add('study');
+    document.title='모의고사 정답과 해설 · 컴퓨터비전';
+    document.querySelector('h1').textContent='모의고사 정답과 해설';
+    $('switchView').innerHTML=icon('back')+'모의고사로 돌아가기';
+    $('switchView').href='exam.html?v=guide';
+    $('paneltitle').textContent='해설 목차';
+    $('paper').textContent='문제와 해설을 불러오고 있어요.';
+    $('finish').hidden=true;
+    $('keyList').hidden=true;
+  }
   const current=()=>s.records[s.index], question=()=>qs[s.index];
   // An old tab must never overwrite a newer attempt when it goes into the background.
   window.addEventListener('storage',e=>{
-    if(e.key!==storageKey||!e.newValue||stale)return;
+    if(review||e.key!==storageKey||!e.newValue||stale)return;
     const newer=JSON.parse(e.newValue);
     if(JSON.stringify(newer.records)===JSON.stringify(s.records)&&newer.done===s.done){
       s.seconds=Math.max(s.seconds,newer.seconds);
@@ -41,6 +58,7 @@
   }
   const partial=r=>r.choice||isFilled(r.value)||r.cells.some(isFilled);
   function save(){
+    if(review)return;
     if(stale){$('save').textContent='저장 중지';return}
     try { localStorage.setItem(storageKey,JSON.stringify(s)); writable=true } catch { writable=false }
     $('warning').hidden=writable;
@@ -51,7 +69,7 @@
     const sec=s.seconds;
     $('time').textContent=(sec>=3600?pad(Math.floor(sec/3600))+':':'')+pad(Math.floor(sec/60)%60)+':'+pad(sec%60);
   }
-  setInterval(()=>{
+  if(!review)setInterval(()=>{
     if(!document.hidden&&!s.done){
       s.seconds++; timer();
       if(s.seconds%15===0)save();
@@ -59,7 +77,7 @@
   },1000);
   window.addEventListener('pagehide',save);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
-  const photo=([file,w,h],label='원본 문항')=>`<img src="exam/${file}.webp" width="${w}" height="${h}" alt="${label}" data-file="${file}">`;
+  const photo=([file,w,h],label='원본 문항')=>`<img src="exam/${file}.webp" width="${w}" height="${h}" alt="${safe(label)}" data-file="${file}">`;
   function scans(q,full=false){
     const [first,...rest]=q.pics;
     let main=photo(first,'문제지 원문 · '+q.text.split('\n')[0]);
@@ -135,6 +153,17 @@
     if($('answer'))$('answer').value=r.value;
   }
   function updatePanel(){
+    if(review){
+      $('paneltitle').textContent='해설 목차';
+      $('count').textContent='총 '+N+'문항';
+      $('smallcount').textContent=(s.index+1)+'/'+N;
+      $('numbers').innerHTML=qs.map((q,i)=>`<button data-number="${i}" ${i===s.index?'aria-current="step"':''} aria-label="${i+1}번 문제와 해설">${i+1}</button>`).join('');
+      $('finish').innerHTML=icon('book')+'전체 정답표 보기';
+      $('help').textContent='해설을 보는 동안 풀이 시간과 답안은 그대로 유지돼요.';
+      $('prev').disabled=s.index===0;
+      $('next').innerHTML=s.index<N-1?'다음<span> 문제</span>'+icon('right'):'정답표';
+      return;
+    }
     const written=s.records.filter(answered).length;
     const marked=s.records.filter(r=>r.mark).length;
     const score=s.records.filter(r=>r.mark==='ok').length;
@@ -153,33 +182,42 @@
     $('legend').innerHTML=(s.done?'<span class="ok">정답</span><span class="bad">오답</span>':'<span class="filled">작성 완료</span><span class="part">작성 중</span>')+'<span class="flagged">검토 표시</span>';
     $('finish').textContent=s.done?(marked<N?'미채점 문항 보기':score<N?'오답 확인':'채점 결과 보기'):'답안 제출';
     $('extra').innerHTML=s.done?'<button id="reset">처음부터 다시 풀기</button>':'';
-    $('help').textContent=s.done?'객관식 5문항은 선택한 보기를 자동 채점해요. 나머지는 예시 답안과 비교해 직접 채점하세요.':'제출하면 예시 답안과 문항별 판서 강의를 볼 수 있어요.';
+    $('help').textContent=s.done?'객관식 5문항은 선택한 보기를 자동 채점해요. 나머지는 예시 답안과 비교해 직접 채점하세요.':'제출 전에도 위의 정답·해설 버튼으로 문제와 풀이를 확인할 수 있어요.';
     $('next').innerHTML=s.index<N-1?'다음<span> 문제</span>'+icon('right'):s.done?'결과 보기':'답안 제출';
     $('prev').disabled=s.index===0;
     $('flag').setAttribute('aria-pressed',current().flag);
     $('flag').querySelector('span').textContent=current().flag?'검토 중':'검토 표시';
   }
   function feedback(){
-    $('feedback').hidden=!s.done;
-    if(!s.done){$('feedback').replaceChildren();return}
+    $('feedback').hidden=!s.done&&!review;
+    if(!s.done&&!review){$('feedback').replaceChildren();return}
     const q=question(),r=current(),k=window.SOLUTIONS[q.id];
     const auto=k.correct&&r.choice&&!r.paper;
-    $('feedback').innerHTML=`<div class="key"><h3>예시 답안</h3><pre>${safe(k.answer)}</pre>
-      <div class="reviewlinks"><a target="_blank" rel="noopener" href="board.html?v=2#${q.lesson}/${k.scene}">판서 풀이 보기 ↗</a>
-      <a target="_blank" rel="noopener" href="index.html#${q.lesson}/solve">단계별 해설 ↗</a></div></div>
-      <div class="grade"><b>${auto?'자동 채점':'직접 채점'}</b>${auto?`<strong class="${r.mark}">${r.mark==='ok'?'정답':'오답'}</strong>`:`<button data-mark="ok" aria-pressed="${r.mark==='ok'}">맞았어요</button><button data-mark="bad" aria-pressed="${r.mark==='bad'}">틀렸어요</button>`}</div>`;
+    const steps=k.steps.map(step=>`<li>${safe(step)}</li>`).join('');
+    const more=k.alternatives?`<details><summary>다른 조건으로 계산한 결과</summary><pre>${safe(k.alternatives)}</pre></details>`:'';
+    const version=q.lesson==='17'?'print17':'2';
+    const guide=`<section class="key"><h3>${['08-5','05-3','11-5'].includes(q.id)?'예시 답안':'정답'}</h3><pre>${safe(k.answer)}</pre></section>
+      <section class="explanation"><h3>풀이와 해설</h3><ol>${steps}</ol>${more}</section>
+      <div class="reviewlinks"><a target="_blank" rel="noopener" href="board.html?v=${version}#${q.lesson}/${k.scene}">판서 풀이 보기 ↗</a>
+      <a target="_blank" rel="noopener" href="index.html#${q.lesson}/solve">강의 노트 보기 ↗</a></div>`;
+    $('feedback').innerHTML=guide+(review?'':`<div class="grade"><b>${auto?'자동 채점':'직접 채점'}</b>${auto?`<strong class="${r.mark}">${r.mark==='ok'?'정답':'오답'}</strong>`:`<button data-mark="ok" aria-pressed="${r.mark==='ok'}">맞았어요</button><button data-mark="bad" aria-pressed="${r.mark==='bad'}">틀렸어요</button>`}</div>`);
   }
   function paint(){
     const q=question(),[id,n]=q.id.split('-');
-    $('subtitle').textContent=s.done?'제출 완료 · 정답과 해설':'학습활동 문제지 19장 · 총 30문항';
+    $('subtitle').textContent=review?'전체 30문항 · 풀이 시간 정지':s.done?'제출 완료 · 정답과 해설':'학습활동 문제지 19장 · 총 30문항';
     $('qno').innerHTML=`<b>${pad(s.index+1)}</b> <small>/ ${N}</small>`;
     $('qno').setAttribute('aria-label',(s.index+1)+'번 문항');
     $('origin').textContent='문제지 '+(id==='05'?'05·06':id)+(id==='18'?'':' · 원문 '+n+'번');
-    renderPaper();renderInputs();updatePanel();feedback();timer();save();
+    if(!review){
+      $('switchView').href='exam.html?review=1#'+pad(s.index+1);
+      renderInputs();timer();save();
+    }
+    renderPaper();updatePanel();feedback();
   }
   function jump(i){
     if(i<0||i>=N)return;
     s.index=i;
+    if(review)history.replaceState(null,'','#'+pad(i+1));
     if($('list').open)$('list').close();
     paint(); window.scrollTo(0,0); $('qno').focus({preventScroll:true});
   }
@@ -224,7 +262,24 @@
   $('type').onclick=()=>{mode='type';renderPaper()};
   $('numbers').onclick=e=>{const b=e.target.closest('[data-number]');if(b)jump(+b.dataset.number)};
   $('prev').onclick=()=>jump(s.index-1);
-  $('next').onclick=()=>s.index!==N-1?jump(s.index+1):s.done?summary():submit();
+  $('next').onclick=()=>s.index!==N-1?jump(s.index+1):review?showAnswers():s.done?summary():submit();
+  $('toAnswer').onclick=()=>{
+    $('feedback').focus({preventScroll:true});
+    $('feedback').scrollIntoView({block:'start'});
+  };
+  if(review)window.addEventListener('hashchange',()=>{if(window.SOLUTIONS)jump(readNumber())});
+  function showAnswers(){
+    if(!window.SOLUTIONS)return;
+    if($('list').open)$('list').close();
+    $('quickRows').innerHTML=qs.map((q,i)=>`<section><div class="row"><strong>${pad(i+1)}번</strong><button data-open="${i}" aria-label="${i+1}번 문제와 해설">문제와 해설 ${icon('right')}</button></div><pre>${safe(window.SOLUTIONS[q.id].answer)}</pre></section>`).join('');
+    $('quick').showModal();
+    $('quick').scrollTop=0;
+  }
+  $('keyList').onclick=showAnswers;
+  $('quickRows').onclick=e=>{
+    const button=e.target.closest('[data-open]');
+    if(button){$('quick').close();jump(+button.dataset.open)}
+  };
 
   // Bring the same navigator into the phone's dialog so its state never diverges.
   $('openmap').onclick=()=>{$('list').append($('panel'));$('list').showModal()};
@@ -305,6 +360,7 @@
       waiting>=0?'직접 채점하기':'오답 보기',target<0?null:()=>jump(target));
   }
   $('finish').onclick=()=>{
+    if(review)return showAnswers();
     if(!s.done)return submit();
     const next=s.records.findIndex(r=>!r.mark);
     if(next>=0)return jump(next);
@@ -319,16 +375,21 @@
     if(window.SOLUTIONS)return;
     await new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='exam/key.js';script.onload=()=>window.SOLUTIONS?resolve():reject();script.onerror=reject;
+      script.src='exam/key.js?v=guide';script.onload=()=>window.SOLUTIONS?resolve():reject();script.onerror=reject;
       document.head.append(script);
     });
   }
   function failKey(){
-    ask('해설을 불러오지 못했어요','<p>답안은 그대로예요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.</p>','다시 시도',()=>s.done?start():submit());
+    ask('해설을 불러오지 못했어요','<p>답안은 그대로예요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.</p>','다시 시도',()=>s.done||review?start():submit());
   }
   async function start(){
-    if(s.done){
+    if(s.done||review){
       try{await loadKey()}catch{failKey();return}
+    }
+    if(review){
+      $('toAnswer').hidden=false;
+      $('keyList').hidden=false;
+      $('finish').hidden=false;
     }
     paint();
   }

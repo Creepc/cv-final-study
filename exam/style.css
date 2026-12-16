@@ -285,3 +285,68 @@ dialog::backdrop{background:#0b223875}
  #switchView svg,#keyList svg{display:none}
  #switchView,#keyList{font-size:13px}
 }
+.intro{flex-wrap:wrap;gap:15px}
+.name{display:block}
+.name span{display:block;margin-top:3px}
+.rounds{display:flex;align-items:stretch;gap:3px;background:#e6edee;border-radius:11px;padding:4px}
+.rounds a{padding:8px 13px;border-radius:8px;color:#526577;font-weight:720;gap:5px}
+.rounds [aria-current]{background:white;color:var(--green);box-shadow:0 1px 4px #1434461c}
+.rounds span{font-weight:570}
+.variant .figures{display:flex;justify-content:center;flex-wrap:wrap;align-items:start;gap:16px 20px;margin:14px 6px 4px}
+.figure{max-width:100%;overflow:auto}
+.variant #paper table{margin:0;letter-spacing:0}
+.variant #paper td{font:560 16px/1.42 Study,sans-serif;font-variant-numeric:tabular-nums;min-width:35px;padding:6px 10px;white-space:nowrap}
+.variant #paper caption{color:var(--navy);font-weight:690;line-height:1.4;caption-side:top}
+.variant #paper.bigger .prompt,.variant #paper.bigger td{font-size:20px}
+.variant #paper.bigger .code,.variant #paper.bigger caption{font-size:17px}
+.variant #paper .code u{padding:2px 3px}
+.variant #paper .prompt+.prompt{font-weight:500}
+.variant .explanation li{white-space:pre-line}
+.variant .figures.scatter{align-items:center;margin-bottom:12px}
+.scatter svg{width:min(335px,100%);height:auto;stroke:none;fill:var(--second);font-size:12px;text-anchor:middle}
+.scatter svg path{stroke:var(--line);stroke-width:1}
+.scatter svg g{fill:var(--green);font-weight:700}
+.scatter th{font-size:14px;color:var(--green);padding:5px 9px;background:var(--mint);border:1px solid #bbc9cb}
+.cellhint{font-size:14px;color:var(--second)}
+.results-grid{max-width:325px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:13px auto}
+.results-grid button{font-size:16px;font-variant-numeric:tabular-nums;background:white;border:1px solid #b8d8d1;border-radius:6px;height:43px}
+.results-grid [aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+#cellMath{display:grid;grid-template-columns:auto 1fr;gap:10px 15px;background:white;border-radius:10px;padding:14px;margin-top:14px;align-items:center;font-size:15px}
+#cellMath>b{grid-column:1/-1}
+#cellMath b{color:var(--green)}
+#cellMath p:only-of-type:nth-child(2){grid-column:1/-1}
+.region{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#d5e3e3;border:1px solid #d5e3e3;font-size:14px}
+.region span{background:white;padding:6px 5px;text-align:center;min-width:31px}
+.region span:nth-child(5){background:var(--mint);font-weight:700}
+.weights{overflow:auto;font-variant-numeric:tabular-nums}
+.weights table{width:100%;border-collapse:collapse;font-size:15px;text-align:center}
+.weights caption{text-align:left;margin:15px 0 8px;color:var(--second)}
+.weights th,.weights td{padding:8px 4px;border-bottom:1px solid var(--line)}
+.weights th{background:var(--soft)}
+.weights tbody tr:nth-child(3){color:var(--green);background:var(--mint);font-weight:700}
+.notes{margin:20px 0 0;border-color:var(--line);border-radius:10px}
+.notes summary{display:flex;align-items:center;gap:7px;font-size:15px;color:var(--navy);padding:13px}
+.notes summary::-webkit-details-marker{display:none}
+.notes svg{color:var(--green)}
+.notes summary:after{content:"+";font-size:20px;line-height:1;color:var(--green)}
+.notes[open] summary:after{content:"−"}
+#noteState{color:var(--green);margin-left:auto;font-size:13px}
+#note{width:calc(100% - 24px);margin:0 12px;background:white}
+.notes small{display:block;padding:10px 13px 13px;color:var(--second);font-size:13px}
+@media(max-width:950px){
+ .intro{gap:12px}
+ .rounds{order:3;width:100%}
+ .rounds a{flex:1}
+}
+@media(max-width:700px){
+ .intro{gap:10px}
+ .rounds{order:0}
+ .variant #paper td{min-width:32px;padding:5px 8px}
+ .variant .figures{gap:13px}
+ .variant #paper.bigger td{font-size:18px}
+ .variant #paper.bigger .prompt{font-size:18px}
+ #cellMath{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+ .region{align-self:center}
+ .weights table{font-size:13px}
+ .weights td{padding:9px 2px}
+}

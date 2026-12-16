@@ -6,16 +6,19 @@
 <meta name="description" content="픽셀부터 군집화까지, 문제를 풀면서 익히는 컴퓨터비전 18강">
 <title>컴퓨터비전 · 문제로 배우는 기말 수업</title>
 <script>if(location.protocol==='file:')document.documentElement.classList.add('local');else document.write('<link rel="preload" href="font/pretendard.woff2" as="font" type="font/woff2" crossorigin>')</script>
-<link rel="stylesheet" href="app.css?v=guide"><link rel="stylesheet" href="labs.css">
+<link rel="stylesheet" href="app.css?v=round2"><link rel="stylesheet" href="labs.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='2' y='2' width='16' height='16' rx='5' fill='%23036c60'/%3E%3Crect x='21' y='2' width='16' height='16' rx='5' fill='%23036c60'/%3E%3Crect x='2' y='21' width='16' height='16' rx='5' fill='%23036c60'/%3E%3Ccircle cx='29' cy='29' r='8' fill='%23f28b48'/%3E%3C/svg%3E">
 </head>
 <body>
 <header class="top"><button id="menu" aria-label="목차 열기"></button><a class="brand" href="#01"><span class="symbol"><b></b><b></b><b></b><b></b></span>컴퓨터비전<span class="sub">기말 수업</span></a>
-<div class="topright"><a href="exam.html?v=guide" class="exam-link">기말 모의고사</a><button id="search" aria-label="강의 검색"></button><button id="paper" aria-label="내 문제지 보기"></button><button id="bookmark" aria-label="이 수업 복습 표시"></button></div></header>
+<div class="topright"><a href="exam.html?v=round2" class="exam-link">기말 모의고사</a><button id="search" aria-label="강의 검색"></button><button id="paper" aria-label="내 문제지 보기"></button><button id="bookmark" aria-label="이 수업 복습 표시"></button></div></header>
 <div id="dim"></div>
 <aside id="sidebar">
 <div class="overall"><div><strong>학습 진도</strong><span id="pcnt"></span></div><div class="track"><i></i></div></div>
-<a class="guide-link" href="exam.html?review=1#01">모의고사 정답·해설 확인하기 <span>→</span></a>
+<section class="exam-menu" aria-label="기말 모의고사">
+<div><a href="exam.html?v=round2">1회 원본 풀기</a><a class="guide-link" href="exam.html?review=1#01" aria-label="1회 정답·해설">정답·해설</a></div>
+<div><a href="exam.html?round=2">2회 변형 풀기</a><a class="guide-link" href="exam.html?round=2&amp;review=1#01" aria-label="2회 정답·해설">정답·해설</a></div>
+</section>
 <div id="navmode"><button data-mode="all" class="on">전체 강의</button><button data-mode="saved">복습 목록</button></div>
 <nav></nav>
 </aside>

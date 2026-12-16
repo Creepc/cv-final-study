@@ -7,9 +7,10 @@
 <meta name="theme-color" content="#ffffff">
 <title>기말 모의고사 · 컴퓨터비전</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='2' y='2' width='16' height='16' rx='5' fill='%23036c60'/%3E%3Crect x='21' y='2' width='16' height='16' rx='5' fill='%23036c60'/%3E%3Crect x='2' y='21' width='16' height='16' rx='5' fill='%23036c60'/%3E%3Ccircle cx='29' cy='29' r='8' fill='%23f28b48'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="exam/style.css?v=guide">
+<link rel="stylesheet" href="exam/style.css?v=round2">
 <script defer src="exam/questions.js"></script>
-<script defer src="exam/app.js?v=guide"></script>
+<script defer src="exam/questions2.js?v=round2"></script>
+<script defer src="exam/app.js?v=round2"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -35,6 +36,10 @@
  <div class="intro row">
   <div class="name"><h1>기말 모의고사</h1><span id="subtitle">학습활동 문제지 19장 · 총 30문항</span></div>
   <div class="clock"><svg><use href="#i-clock"/></svg><span id="clocklabel">풀이 시간</span><time id="time">00:00</time></div>
+  <nav class="rounds" aria-label="모의고사 회차">
+   <a id="first" href="exam.html?v=round2">1회 <span>원본</span></a>
+   <a id="second" href="exam.html?round=2">2회 <span>숫자 변형</span></a>
+  </nav>
   <div class="guide-actions">
    <button id="keyList"><svg><use href="#i-book"/></svg>전체 정답표</button>
    <a id="switchView" href="exam.html?review=1"><svg><use href="#i-book"/></svg>모의고사 정답·해설 확인하기</a>
@@ -58,6 +63,11 @@
      <div class="row writehead"><h3><svg><use href="#i-edit"/></svg>내 답안</h3><span id="save"></span></div>
      <div id="fields"></div>
      <div id="feedback" tabindex="-1" hidden></div>
+     <details class="notes" id="notes">
+      <summary><svg><use href="#i-edit"/></svg>내 풀이 메모 <span id="noteState"></span></summary>
+      <textarea id="note" rows="4" aria-label="내 풀이 메모" placeholder="내가 푼 방법이나 헷갈린 이유를 적어 보세요."></textarea>
+      <small>이 기기의 현재 브라우저에 문항별로 저장돼요. 다시 풀어도 남아 있어요.</small>
+     </details>
     </section>
    </article>
    <nav class="pager" aria-label="문항 이동">
@@ -79,7 +89,7 @@
    </section>
   </aside>
  </div>
- <noscript>자바스크립트를 켜거나 <a href="exam/paper.pdf">인쇄용 시험지</a>를 열어 주세요.</noscript>
+ <noscript>자바스크립트를 켜거나 <a href="exam/paper.pdf">1회 시험지</a> 또는 <a href="exam/paper2.pdf">2회 시험지</a>를 열어 주세요.</noscript>
 </main>
 <dialog id="list" aria-label="전체 문항표"><button class="close" aria-label="닫기"><svg><use href="#i-close"/></svg></button></dialog>
 <dialog id="ask" aria-labelledby="asktitle"><div id="confirm"></div></dialog>

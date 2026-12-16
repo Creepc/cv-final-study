@@ -2,11 +2,17 @@
 
 ## 기말 모의고사
 
-[30문항 풀기](https://creepc.github.io/cv-final-study/exam.html?v=guide) · [모의고사 정답·해설 확인하기](https://creepc.github.io/cv-final-study/exam.html?review=1#01) · [인쇄용 시험지 PDF](https://creepc.github.io/cv-final-study/exam/paper.pdf)
+[1회 원본 30문항](https://creepc.github.io/cv-final-study/exam.html?v=round2) · [정답과 해설](https://creepc.github.io/cv-final-study/exam.html?review=1#01) · [시험지 PDF](https://creepc.github.io/cv-final-study/exam/paper.pdf)
 
 학습활동 문제지 19장의 원문을 강의 순서로 모았습니다. 원래 번호와 시험의 일련번호를 함께 표시하며 반복 문제와 실습 지시문도 포함합니다. 스캔에서 인쇄된 문항과 참고 자료만 발췌했습니다.
 
-응시 전이나 풀이 중에도 상단의 ‘모의고사 정답·해설 확인하기’를 누르면 문항별 원문, 정답, 풀이 과정과 판서 강의를 볼 수 있습니다. 전체 정답표에서 원하는 해설로 이동할 수도 있습니다. 해설 화면은 응시 기록이나 풀이 시간을 변경하지 않습니다.
+[2회 변형 30문항](https://creepc.github.io/cv-final-study/exam.html?round=2) · [정답과 해설](https://creepc.github.io/cv-final-study/exam.html?round=2&review=1#01) · [시험지 PDF](https://creepc.github.io/cv-final-study/exam/paper2.pdf) · [해설 PDF](https://creepc.github.io/cv-final-study/exam/solutions2.pdf)
+
+2회는 1회의 문항 순서를 유지하고 수치와 조건을 새로 구성한 연습문제입니다. 해설 화면에서 회차를 바꾸면 같은 번호의 풀이를 비교할 수 있습니다. 2회 판서 링크는 같은 유형을 설명하는 1회 원본 강의로 연결됩니다.
+
+응시 전이나 풀이 중에도 상단의 ‘모의고사 정답·해설 확인하기’를 누르면 문항별 문제, 정답, 풀이 과정과 판서 강의를 볼 수 있습니다. 전체 정답표에서 원하는 해설로 이동할 수도 있습니다. 해설 화면은 응시 기록이나 풀이 시간을 변경하지 않습니다.
+
+회차마다 답안과 시간이 따로 저장됩니다. ‘내 풀이 메모’에 적은 내용은 이 기기의 브라우저에만 저장되며, 다시 풀 때도 남아 있습니다.
 
 같은 브라우저에서 이어 풀 수 있습니다. 종이에 작성했다면 해당 문항의 ‘종이에 풀었어요’를 체크하세요. 휴대폰에서는 하단 문항표에서 제출할 수 있습니다. 제출 후 객관식 5문항은 선택한 보기를 자동 채점하고 나머지는 학습용 예시 답안과 판서 강의로 직접 채점합니다.
 

@@ -3,6 +3,8 @@ local-scans.js
 *.pptx
 *.pdf
 !exam/paper.pdf
+!exam/paper2.pdf
+!exam/solutions2.pdf
 *.csv
 *.png
 *.log

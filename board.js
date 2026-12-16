@@ -113,10 +113,11 @@ function openLesson(){
  $('nav').innerHTML=course.map(c=>'<a class="'+(c===d?'on':'')+'" href="#'+c.k+'"><span>'+c.k+'</span>'+c.title+'<span>'+mm(Math.ceil(c.duration))+'</span></a>').join('');
  $('#prev').hidden=!i;if(i){$('#prev').href='#'+course[i-1].k;$('#prev').textContent='← '+course[i-1].k+'강'}
  $('#next').href='#'+course[(i+1)%course.length].k;$('#next').textContent=i===course.length-1?'처음으로 ↑':course[i+1].k+'강 이어서 보기 →';
- const movieURL='lectures/'+k+'.mp4';
+ const revision=k==='17'?'?v=print17':'';
+ const movieURL='lectures/'+k+'.mp4'+revision;
  $('#savevid').href=movieURL;$('#savevid').download=d.file;
  $('#how').hidden=true;$('#begin').hidden=false;seek.max=d.duration;
- media.poster='lectures/'+k+'.webp';
+ media.poster='lectures/'+k+'.webp'+revision;
  media.src=movieURL;media.load();media.playbackRate=rate;
  for(let k of ['#chapters','#spoken'])$(k).scrollTo(0,0);
  setZoom(0);active();show(0);
